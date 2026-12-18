@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff8fa6">
+<title>ハイビスカスの庭</title>
+<meta name="apple-mobile-web-app-title" content="花の庭">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="art/hib_normal.png">
+<link rel="preload" as="image" href="art/bee_badge.png">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="petalG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48">
+      <stop offset="0" stop-color="#e2306a"/>
+      <stop offset="0.38" stop-color="#ff6f96"/>
+      <stop offset="1" stop-color="#ffc3d2"/>
+    </radialGradient>
+    <linearGradient id="rockG" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#cfc9bd"/>
+      <stop offset="0.55" stop-color="#a59e91"/>
+      <stop offset="1" stop-color="#857e72"/>
+    </linearGradient>
+    <radialGradient id="beeBody" cx="40%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#fff6b8"/>
+      <stop offset=".5" stop-color="#ffd84a"/>
+      <stop offset="1" stop-color="#f6b026"/>
+    </radialGradient>
+    <radialGradient id="pebble" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#e1e6ef"/>
+      <stop offset="1" stop-color="#9ea9bf"/>
+    </radialGradient>
+    <symbol id="hib" viewBox="-50 -50 100 100"><image href="art/hib_normal.png" x="-50" y="-50" width="100" height="100"/></symbol>
+    <symbol id="hibSurprise" viewBox="-50 -50 100 100"><image href="art/hib_surprise.png" x="-50" y="-50" width="100" height="100"/></symbol>
+    <symbol id="hibSad" viewBox="-50 -50 100 100"><image href="art/hib_sad.png" x="-50" y="-50" width="100" height="100"/></symbol>
+    <symbol id="hibHappy" viewBox="-50 -50 100 100"><image href="art/hib_happy.png" x="-50" y="-50" width="100" height="100"/></symbol>
+    <symbol id="petal1" viewBox="-20 -50 40 50"><image href="art/petal.png" x="-20" y="-50" width="40" height="50"/></symbol>
+  </defs>
+</svg>
+
+<!-- はじめの画面 -->
+<section id="home" class="screen active">
+  <div class="home-sound"><button class="sound-btn icon-btn" aria-label="音を消す"><svg viewBox="0 0 24 24"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg></button></div>
+  <div class="home-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="home-head">
+    <div class="mascot">
+      <svg class="home-flower" viewBox="0 0 100 100"><use href="#hibHappy"/></svg>
+      <span class="shadow"></span>
+    </div>
+    <h1><span class="t1">ハイビスカス</span><span class="t2">の庭</span></h1>
+    <p class="sub">花を1輪ずつ、ことりと咲かせるパズル</p>
+  </div>
+  <button id="btnDaily" class="daily-card">
+    <span class="daily-left"><img class="daily-icon" src="art/daily.png" alt=""><span class="daily-title">今日の1問</span></span>
+    <span id="dailyInfo" class="daily-info"></span>
+  </button>
+  <div id="courseList" class="course-list"></div>
+  <button id="btnHowto" class="link-btn">？ 遊び方</button>
+</section>
+
+<!-- レベル選び -->
+<section id="levels" class="screen">
+  <header class="bar">
+    <button class="icon-btn" data-go="home" aria-label="もどる">‹</button>
+    <h2 id="levelsTitle"></h2>
+    <span class="bar-spacer"></span>
+  </header>
+  <div id="levelGrid" class="level-grid"></div>
+</section>
+
+<!-- 遊ぶ画面 -->
+<section id="play" class="screen">
+  <header class="bar">
+    <button id="btnBack" class="icon-btn" aria-label="もどる">‹</button>
+    <button class="sound-btn icon-btn" aria-label="音を消す"><svg viewBox="0 0 24 24"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+    <h2 id="playTitle"></h2>
+    <div id="lives" class="lives"></div>
+  </header>
+  <div class="play-body">
+    <div class="board-wrap">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div id="hintBox" class="hint-box hidden">
+      <p id="hintText"></p>
+      <div class="hint-actions">
+        <button id="hintApply" class="pill">このとおりにする</button>
+        <button id="hintClose" class="pill ghost">とじる</button>
+      </div>
+    </div>
+    <div class="rules-mini">
+      <span><b>1</b>エリアに花は1輪</span>
+      <span><b>2</b>花どうしは斜めも隣り合わない</span>
+      <span><b>3</b>ハチの数字＝まわり8マスの花の数</span>
+      <span><b>4</b>ハチから離れた所にも花は咲く</span>
+    </div>
+    <div class="tools">
+      <button id="btnUndo" class="tool t-undo"><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4.5 12H15a5 5 0 0 1 0 10h-2" /></svg></span>戻す</button>
+      <button id="btnHint" class="tool t-hint"><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" /></svg></span>ヒント</button>
+      <button id="btnReset" class="tool t-reset"><span class="ti"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5" /></svg></span>やり直す</button>
+      <button id="btnAuto" class="tool t-auto"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></svg></span><span id="autoLabel">自動× なし</span></button>
+    </div>
+    <p class="tap-help">タップで <b>×</b>（もう一度で空）／ <b>ダブルタップで花</b>。なぞると × をまとめて付けられます</p>
+  </div>
+</section>
+
+<!-- クリア -->
+<div id="clear" class="overlay hidden">
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <div class="card clear-card">
+    <img class="clear-flower" src="art/clear_bouquet.png" alt="">
+    <h3>満開です！</h3>
+    <p id="clearInfo"></p>
+    <div class="card-actions">
+      <button id="clearNext" class="pill big">次の問題へ</button>
+      <button id="clearMenu" class="pill ghost">メニューへ</button>
+    </div>
+  </div>
+</div>
+
+<!-- まちがい3回 -->
+<div id="over" class="overlay hidden">
+  <div class="card clear-card over-card">
+    <svg class="over-flower" viewBox="0 0 100 100"><use href="#hibSad"/></svg>
+    <h3>花がしおれてしまいました</h3>
+    <p class="over-text">まちがいが3回になりました。<br>はじめから、もう一度咲かせてみましょう。</p>
+    <div class="card-actions">
+      <button id="overRetry" class="pill big">もう一度はじめから</button>
+      <button id="overMenu" class="pill ghost">メニューへ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 遊び方 -->
+<div id="vol" class="overlay hidden">
+  <div class="card vol-card">
+    <img class="vol-bee" src="art/bee_fly.png" alt="">
+    <h3>音の大きさ</h3>
+    <label class="vol-row"><span class="vol-name">BGM</span>
+      <input id="volBgm" type="range" min="0" max="100" step="1"><span class="vol-val" id="volBgmVal"></span></label>
+    <label class="vol-row"><span class="vol-name">効果音</span>
+      <input id="volSe" type="range" min="0" max="100" step="1"><span class="vol-val" id="volSeVal"></span></label>
+    <p class="vol-note">いちばん左にすると、音が消えます。</p>
+    <div class="card-actions"><button id="volOk" class="pill big">とじる</button></div>
+  </div>
+</div>
+
+<div id="howto" class="overlay hidden">
+  <div class="card howto-card">
+    <h3>遊び方</h3>
+    <div class="howto-rules">
+      <div class="rule"><svg viewBox="0 0 90 60" class="rule-pic" id="pic1"></svg><p><b>1.</b> 色のエリアごとに、花を<b>1輪だけ</b>咲かせます。</p></div>
+      <div class="rule"><svg viewBox="0 0 90 60" class="rule-pic" id="pic2"></svg><p><b>2.</b> 花どうしは、<b>斜めも含めて</b>隣り合えません。</p></div>
+      <div class="rule"><svg viewBox="0 0 90 60" class="rule-pic" id="pic3"></svg><p><b>3.</b> ハチのいるマスには花は咲きません。ハチが抱えている<b>数字</b>は、まわり8マスに咲く花の数です。</p></div>
+      <div class="rule rule-wide"><svg viewBox="0 0 150 112" class="rule-pic" id="pic4"></svg><p><b>4.</b> ハチの数字が決めるのは、<b>ハチのまわり8マスだけ</b>です。<br><b>ハチから離れたマスにも花は咲きます。</b>ハチがいないエリアにも、必ず1輪咲きます。</p></div>
+    </div>
+    <p class="howto-note">勘はいりません。必ず論理だけで答えが1つに決まります。<br>花を咲かせると、その場で正解か分かります。<b>まちがえられるのは3回まで</b>です。<br><b>タップで ×</b>（もう一度タップで空）、<b>ダブルタップで花</b>を咲かせます。<br>置けないマスに × を付けて、候補をしぼっていきましょう。</p>
+    <div class="card-actions"><button id="howtoOk" class="pill big">はじめる</button></div>
+  </div>
+</div>
+
+<script src="js/sound.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

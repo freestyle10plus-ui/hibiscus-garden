@@ -1,0 +1,2 @@
+{ "file": "bgm_cute_puzzle.m4a", "bpm": 150, "loop": 102.4, "offset": 0.025, "pico_every": 32,
+  "note": "Motion Array「Cute Puzzle」(RocaMusic) のループ版。150BPM・64小節。pico_every は何拍ごとに跳ねるか（32拍＝約13秒）。仮の曲に戻すときは file を bgm_temp.wav・bpm 96・loop 20・pico_every 16 に" }
